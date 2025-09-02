@@ -1,0 +1,46 @@
+let currentQuestion = 0;
+let correctAnswers = 0;
+const questions = [
+    {
+        question: "Qual é o próximo número da sequência: 2, 4, 8, 16, ...",
+        options: [20, 32, 64, 128],
+        correct: 2  // Índice da resposta correta
+    },
+    {
+        question: "Qual número completa a sequência: 3, 9, 27, ...",
+        options: [54, 81, 108, 72],
+        correct: 1
+    }
+];
+
+function loadQuestion() {
+    const question = questions[currentQuestion];
+    document.getElementById("question").textContent = question.question;
+    const options = document.querySelectorAll(".answer-option");
+    options.forEach((button, index) => {
+        button.textContent = question.options[index];
+    });
+}
+
+function checkAnswer(selected) {
+    const question = questions[currentQuestion];
+    const result = document.getElementById("result");
+    if (selected === question.correct) {
+        result.textContent = "Resposta Correta!";
+        correctAnswers++;
+    } else {
+        result.textContent = "Resposta Errada!";
+    }
+}
+
+function nextQuestion() {
+    currentQuestion++;
+    if (currentQuestion < questions.length) {
+        loadQuestion();
+        document.getElementById("result").textContent = "";
+    } else {
+        alert(`Simulado Concluído! Você acertou ${correctAnswers} de ${questions.length} perguntas.`);
+    }
+}
+
+loadQuestion();

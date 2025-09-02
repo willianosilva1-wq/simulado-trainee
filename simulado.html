@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado de Raciocínio Lógico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Simulado de Raciocínio Lógico - Itaú Unibanco</h1>
+    </header>
+
+    <section id="quiz-container">
+        <h2>Pergunta 1: Qual é o próximo número da sequência?</h2>
+        <p id="question">2, 4, 8, 16, ...</p>
+        
+        <div class="options">
+            <button class="answer-option" onclick="checkAnswer(1)">20</button>
+            <button class="answer-option" onclick="checkAnswer(2)">32</button>
+            <button class="answer-option" onclick="checkAnswer(3)">64</button>
+            <button class="answer-option" onclick="checkAnswer(4)">128</button>
+        </div>
+
+        <div id="result"></div>
+
+        <button onclick="nextQuestion()">Próxima Pergunta</button>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Simulado de Raciocínio Lógico</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
